@@ -1,0 +1,9 @@
+export { default as Home } from './Home';
+export { default as Groups } from './Groups';
+export { default as GroupDetail } from './GroupDetail';
+export { default as IdolDetail } from './IdolDetail';
+export { default as Culture } from './Culture';
+export { default as Quiz } from './Quiz';
+export { default as Merch } from './Merch';
+export { default as Videos } from './Videos';
+export { default as NotFound } from './NotFound';

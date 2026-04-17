@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 20% 4%;
+    --foreground: 240 10% 98%;
+    --card: 240 15% 8%;
+    --card-foreground: 240 10% 98%;
+    --popover: 240 15% 8%;
+    --popover-foreground: 240 10% 98%;
+    --primary: 274 100% 65%;
+    --primary-foreground: 240 10% 98%;
+    --secondary: 240 10% 12%;
+    --secondary-foreground: 240 10% 98%;
+    --muted: 240 10% 15%;
+    --muted-foreground: 240 10% 65%;
+    --accent: 314 100% 65%;
+    --accent-foreground: 240 10% 98%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 10% 15%;
+    --input: 240 10% 15%;
+    --ring: 274 100% 65%;
+    --radius: 0.625rem;
+    --sidebar-background: 240 15% 6%;
+    --sidebar-foreground: 240 10% 90%;
+    --sidebar-primary: 274 100% 65%;
+    --sidebar-primary-foreground: 240 10% 98%;
+    --sidebar-accent: 240 10% 12%;
+    --sidebar-accent-foreground: 240 10% 98%;
+    --sidebar-border: 240 10% 15%;
+    --sidebar-ring: 274 100% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-dark-bg text-foreground font-body antialiased;
+    background-color: #0B0B10;
+    overflow-x: hidden;
+  }
+  
+  ::selection {
+    background: rgba(177, 75, 255, 0.4);
+    color: #F5F5FF;
+  }
+}
+
+@layer components {
+  .neon-card {
+    @apply relative rounded-3xl bg-dark-panel border border-white/[0.06] shadow-card;
+    backdrop-filter: blur(10px);
+  }
+  
+  .neon-card::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(177, 75, 255, 0.3), rgba(255, 75, 216, 0.2), transparent);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  
+  .neon-glow-violet {
+    box-shadow: 0 0 60px rgba(177, 75, 255, 0.2), 0 0 120px rgba(177, 75, 255, 0.1);
+  }
+  
+  .neon-glow-pink {
+    box-shadow: 0 0 60px rgba(255, 75, 216, 0.2), 0 0 120px rgba(255, 75, 216, 0.1);
+  }
+  
+  .neon-glow-cyan {
+    box-shadow: 0 0 60px rgba(0, 240, 255, 0.2), 0 0 120px rgba(0, 240, 255, 0.1);
+  }
+  
+  .neon-glow-gold {
+    box-shadow: 0 0 60px rgba(255, 214, 0, 0.2), 0 0 120px rgba(255, 214, 0, 0.1);
+  }
+  
+  .neon-text-violet {
+    text-shadow: 0 0 20px rgba(177, 75, 255, 0.5), 0 0 40px rgba(177, 75, 255, 0.3);
+  }
+  
+  .neon-text-pink {
+    text-shadow: 0 0 20px rgba(255, 75, 216, 0.5), 0 0 40px rgba(255, 75, 216, 0.3);
+  }
+  
+  .neon-text-cyan {
+    text-shadow: 0 0 20px rgba(0, 240, 255, 0.5), 0 0 40px rgba(0, 240, 255, 0.3);
+  }
+  
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-neon-violet via-neon-pink to-neon-cyan;
+  }
+  
+  .noise-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+  
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .glass-effect {
+    backdrop-filter: blur(20px);
+    background: rgba(20, 20, 27, 0.8);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+  
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+  
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+  
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+  
+  .animation-delay-500 {
+    animation-delay: 500ms;
+  }
+}
